@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodyMotion AI - Deteksi Gerakan Tubuh Real-Time</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>⚡ BodyMotion AI</h1>
+            <p>Deteksi Gerakan Seluruh Tubuh - Cepat, Ringan & Stabil</p>
+        </header>
+
+        <div class="main-layout">
+            
+            <div class="video-section">
+                <div class="video-wrapper">
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="output_canvas"></canvas>
+                    <div id="loading-overlay" class="overlay">
+                        <div class="spinner"></div>
+                        <p>Mengunduh Model AI (Ringan)...</p>
+                    </div>
+                </div>
+                
+                <div class="controls-card">
+                    <button id="btn-toggle-cam" class="btn btn-primary">Mulai Kamera</button>
+                    <div class="status-badge">Status: <span id="status-text" class="status-off">Offline</span></div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                
+                <div class="card">
+                    <h3>⚙️ Parameter Deteksi</h3>
+                    <div class="control-group">
+                        <label for="threshold-range">Ambang Batas Akurasi (Threshold): <span id="threshold-val">0.65</span></label>
+                        <input type="range" id="threshold-range" min="0.1" max="0.9" step="0.05" value="0.65">
+                    </div>
+                    <div class="control-group check-group">
+                        <input type="checkbox" id="check-debug" checked>
+                        <label for="check-debug">Visual Debug Mode (Garis Rangka)</label>
+                    </div>
+                    <div class="control-group check-group">
+                        <input type="checkbox" id="check-timestamp" checked>
+                        <label for="check-timestamp">Cetak Tanggal & Waktu (Watermark)</label>
+                    </div>
+                </div>
+
+                <div class="card data-card">
+                    <h3>👤 Bagian Tubuh Terdeteksi</h3>
+                    <div id="body-parts-list" class="parts-grid">
+                        <div class="part-item empty">Kamera belum aktif</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
